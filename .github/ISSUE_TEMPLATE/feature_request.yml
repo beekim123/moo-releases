@@ -1,0 +1,23 @@
+name: 新宠物 / 功能建议 (Feature Request)
+description: 许愿新宠物、新互动动作或使用体验优化
+title: "[许愿] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议类型
+      options:
+        - 新宠物许愿
+        - 新互动 / 动作 / 特效
+        - 停靠 / 窗口 / 多屏体验优化
+        - 其他建议
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你的想法
+      placeholder: 描述你希望看到的宠物外形、互动效果或功能场景
+    validations:
+      required: true

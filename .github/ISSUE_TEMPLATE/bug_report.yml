@@ -1,0 +1,51 @@
+name: 问题反馈 (Bug Report)
+description: 遇到卡顿、闪退、显示错位或交互异常时使用
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: app_version
+    attributes:
+      label: Moo 版本号
+      placeholder: 例如 0.1.14
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Mac 芯片类型
+      options:
+        - Apple Silicon (M1 / M2 / M3 / M4)
+        - Intel
+    validations:
+      required: true
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS 系统版本
+      placeholder: 例如 macOS 15.2 / macOS 14.6
+    validations:
+      required: true
+  - type: dropdown
+    id: dock_mode
+    attributes:
+      label: 当前停靠模式
+      options:
+        - 物理刘海
+        - 虚拟刘海
+        - 灵动岛
+        - 屏幕左侧 / 右侧
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: 请描述发生了什么，以及大概怎么操作会触发
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 诊断日志或截图（可选）
+      description: 可在控制面板「通用」开启诊断日志，前往 ~/Library/Logs/Moo/ 拖入对应日期的 .log 文件
