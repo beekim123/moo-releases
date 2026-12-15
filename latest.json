@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.14",
+  "minMacOS": "13.0",
+  "publishedAt": "2026-12-12T02:41:07Z",
+  "releaseUrl": "https://github.com/beekim123/moo-releases/releases/tag/v0.1.14",
+  "notes": "## Moo v0.1.14 · 首次公开内测\r\n\r\nMoo（陌）是一款免费的 Mac 桌面宠物。小家伙会待在刘海或屏幕边缘，不占底部程序坞。\r\n\r\n- **7 只宠物随时切换**：陌、嘟嘟鸡、黏黏、奶虫、咔嗒、呼呼噗噗哒哒、仔仔。每只都有自己的动作和互动，切换时也有专属动画。\r\n- **没有刘海也能用**：可选虚拟刘海、灵动岛或屏幕侧边停靠，也支持外接显示器。\r\n- **天气与陪伴记录**：天气默认关闭，开启后可按城市同步晴、雨、雪、雷，不需要定位权限。也可以在面板里查看每日陪伴小图表。\r\n- **开会时不打扰**：按 `⌘⇧H` 一键隐藏或恢复；部分会议、演示和录屏应用在前台时也会自动隐藏。减少了切换窗口时的误隐藏，以及深夜睡着又反复探头的情况。\r\n\r\n## 下载安装\r\n\r\n需要 **macOS 13.0（Ventura）或更新版本**。在下方 Assets 下载对应芯片的压缩包：\r\n\r\n- **Apple Silicon（M 系列）**：`Moo-0.1.14-apple-silicon.zip`\r\n- **Intel Mac**：`Moo-0.1.14-intel.zip`\r\n\r\n解压后，将 `Moo.app` 拖到「应用程序」。首次打开的说明随安装包附送。欢迎在 [GitHub Issues](https://github.com/beekim123/moo-releases/issues) 反馈问题或许愿。",
+  "assets": {
+    "arm64": {
+      "filename": "Moo-0.1.14-apple-silicon.zip",
+      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.14/Moo-0.1.14-apple-silicon.zip",
+      "sha256": "4076f3e551c5a6907d37d29a722c1b0ab97163eee052c3e343ef746fd6f4bb7b",
+      "size": 3161858,
+      "mirrorUrls": []
+    },
+    "x86_64": {
+      "filename": "Moo-0.1.14-intel.zip",
+      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.14/Moo-0.1.14-intel.zip",
+      "sha256": "1e77fa5ee1b11765ae025234b46178755ac4d8ae92c4c25d5a43c493df85fa1d",
+      "size": 3311089,
+      "mirrorUrls": []
+    }
+  },
+  "build": 23
+}
