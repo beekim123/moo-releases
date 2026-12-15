@@ -1,0 +1,135 @@
+name: Update latest.json on Release Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish into latest.json (leave blank for latest)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  update-latest-json:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.release.draft == false && github.event.release.prerelease == false) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate latest.json from published Release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          INPUT_TAG: ${{ inputs.tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          TAG="${EVENT_TAG:-$INPUT_TAG}"
+          if [[ -n "$TAG" ]]; then
+            gh api "repos/${REPO}/releases/tags/${TAG}" > release.json
+          else
+            gh api "repos/${REPO}/releases/latest" > release.json
+          fi
+
+          python3 - << 'PY'
+          import hashlib
+          import json
+          import plistlib
+          import subprocess
+          import sys
+          import urllib.request
+          import zipfile
+
+          with open("release.json", "r", encoding="utf-8") as f:
+              rel = json.load(f)
+
+          if rel.get("draft") or rel.get("prerelease"):
+              print("Skipping draft/prerelease:", rel.get("tag_name"))
+              sys.exit(0)
+
+          tag = rel["tag_name"]
+          version = tag[1:] if tag.startswith("v") else tag
+          arm_name = f"Moo-{version}-apple-silicon.zip"
+          intel_name = f"Moo-{version}-intel.zip"
+          assets_by_name = {a["name"]: a for a in rel.get("assets", [])}
+
+          for needed in (arm_name, intel_name):
+              if needed not in assets_by_name:
+                  raise SystemExit(f"Missing expected release asset: {needed}")
+
+          def inspect_asset(filename: str):
+              asset = assets_by_name[filename]
+              url = asset["browser_download_url"]
+              local_path = filename
+              urllib.request.urlretrieve(url, local_path)
+              h = hashlib.sha256()
+              size = 0
+              with open(local_path, "rb") as fp:
+                  for chunk in iter(lambda: fp.read(65536), b""):
+                      h.update(chunk)
+                      size += len(chunk)
+              return {
+                  "filename": filename,
+                  "url": url,
+                  "sha256": h.hexdigest(),
+                  "size": size,
+                  "mirrorUrls": []
+              }
+
+          arm_meta = inspect_asset(arm_name)
+          intel_meta = inspect_asset(intel_name)
+
+          build_num = None
+          min_macos = "13.0"
+          with zipfile.ZipFile(arm_name, "r") as zf:
+              plist_candidates = [n for n in zf.namelist() if n.endswith("Moo.app/Contents/Info.plist")]
+              if plist_candidates:
+                  plist_data = plistlib.loads(zf.read(plist_candidates[0]))
+                  raw_build = str(plist_data.get("CFBundleVersion", "")).strip()
+                  if raw_build.isdigit():
+                      build_num = int(raw_build)
+                  raw_min = str(plist_data.get("LSMinimumSystemVersion", "")).strip()
+                  if raw_min:
+                      min_macos = raw_min
+
+          manifest = {
+              "schemaVersion": 1,
+              "version": version,
+              "minMacOS": min_macos,
+              "publishedAt": rel.get("published_at") or "",
+              "releaseUrl": rel.get("html_url") or f"https://github.com/beekim123/moo-releases/releases/tag/{tag}",
+              "notes": (rel.get("body") or "").strip(),
+              "assets": {
+                  "arm64": arm_meta,
+                  "x86_64": intel_meta
+              }
+          }
+          if build_num is not None:
+              manifest["build"] = build_num
+
+          with open("latest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print(f"Generated latest.json for v{version} (build={build_num}, minMacOS={min_macos})")
+          PY
+          rm -f release.json Moo-*.zip
+
+      - name: Commit and push latest.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json
+          if git diff --cached --quiet; then
+            echo "latest.json unchanged."
+            exit 0
+          fi
+          git commit -m "chore(release): update latest.json"
+          git push origin main
