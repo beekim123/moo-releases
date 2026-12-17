@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.15",
+  "version": "0.1.16",
   "minMacOS": "13.0",
-  "publishedAt": "2026-12-15T08:39:24Z",
-  "releaseUrl": "https://github.com/beekim123/moo-releases/releases/tag/v0.1.15",
-  "notes": "## Moo v0.1.15 · 3 只新宠、应用内自动更新与 5 语言支持\r\n\r\n### 本次更新\r\n\r\n- **新增 3 只宠物（现共 10 只随时切换）**：\r\n  - **爬爬**：纯黑独眼大长腿小蜘蛛，会在刘海边吐丝织网、垂丝晃悠、原地转圈，被拎起还会拉丝挣扎。\r\n  - **小溜**：纯黑蛞蝓，支持**零权限壁纸变色**——无需录屏权限，自动感知刘海或侧边附近的桌面壁纸色系并平滑过渡融入桌面（无法读取时自动恢复纯黑）。\r\n  - **咻咻**：纯黑飞碟与独眼小外星人，自带 **6 套外星人皮肤** 和 **6 套视差背景**（城市、山脉、沙漠、海洋、森林、无背景），支持彩光激光打小怪兽、抓娃光束与虫洞折跃。\r\n- **新增应用内自动更新**：支持定时与手动检查更新、查看版本说明，并可一键下载、SHA-256 校验及自动替换重启（覆盖安装到 v0.1.15 后，后续版本即可直接应用内升级）。\r\n- **升级轻量系统监控**：支持在菜单栏顶部自选最多 2 项实时指标（CPU / 内存 / 网速），新增可自由拖动的桌面悬浮读数条与电池节能降频开关。\r\n- **新增 5 种界面语言**：支持简体中文、繁體中文、English、日本語、한국어，默认跟随系统，也可在「通用」里随时切换。\r\n\r\n### 优化与修复\r\n\r\n- **切宠背景动画更自然**：修复切换「仔仔」和「咻咻」时黑云与远景凭空闪现/消失的问题，改为从刘海平滑钻出与缩回。\r\n- **既有宠物手感与细节精修**：全面补齐并统一了陌、嘟嘟鸡、黏黏、奶虫、咔嗒、呼呼噗噗哒哒、仔仔的体量比例、动作物理与零食/小访客互动表现。\r\n- **性能与系统唤醒修复**：修复切宠时的视图内存残留与息屏/睡眠唤醒后偶发画面停滞的问题，降低待机和睡眠时的 CPU 占用；诊断包导出改为后台异步执行，不再卡顿界面。\r\n\r\n## 下载安装\r\n\r\n需要 **macOS 13.0（Ventura）或更新版本**。在下方 Assets 下载对应芯片的压缩包：\r\n\r\n- **Apple Silicon（M 系列）**：`Moo-0.1.15-apple-silicon.zip`\r\n- **Intel Mac**：`Moo-0.1.15-intel.zip`\r\n\r\n解压后，将 `Moo.app` 拖到「应用程序」（老版本覆盖替换即可，设置与陪伴记录会自动保留）。首次打开的说明随安装包附送。欢迎在 [GitHub Issues](https://github.com/beekim123/moo-releases/issues) 反馈问题或许愿。",
+  "publishedAt": "2026-12-17T01:13:34Z",
+  "releaseUrl": "https://github.com/beekim123/moo-releases/releases/tag/v0.1.16",
+  "notes": "## Moo v0.1.16 · 极致省电优化与跨边背景动画修复\r\n\r\n### 本次更新\r\n\r\n- **大幅降低日常耗电与界面占用**：\r\n  - 重做控制面板与菜单栏弹窗的刷新机制，打开设置页、灵气记录页或菜单栏弹窗时的 CPU 占用大幅下降（降幅约 75%–85%）。\r\n  - 修复远距离移动鼠标时误唤醒熟睡宠物导致后台升频的问题，熟睡与静置状态更加省电。\r\n  - 彻底静默隐身与开会避让状态：隐藏后完全停帧并暂停无关后台检测（CPU 占用趋近于 0%），同步修复「奶虫」等宠物开会隐身时偶发后台空转的问题。\r\n  - 优化启动与关窗内存策略：辅助交互层改为按需加载，优化灵气记录页查询缓存与关闭控制面板后的内存回收。\r\n- **跨边拖拽背景过渡更自然**：\r\n  - 修复拖起「仔仔」或「咻咻」跨边停靠（如从刘海拖到屏幕左右侧边）时，黑云与远景背景瞬间消失或闪现的问题，改为先平滑收起、吸附到新边缘后再自然展开；在设置里手动切换停靠位置同样平滑过渡。\r\n\r\n### 其他修复\r\n\r\n- 修复切换宠物后偶发息屏/唤醒恢复异常的问题。\r\n- 修复 macOS 13.0–14.1 系统下播放音频检测的兼容问题。\r\n- 精修「小溜」与「咻咻」的细节绘制逻辑，减少无效重绘。\r\n\r\n## 下载与升级\r\n\r\n需要 **macOS 13.0（Ventura）或更新版本**。\r\n\r\n- **已是 v0.1.15 用户**：可直接打开控制面板「通用 → 检查更新」一键升级。\r\n- **手动下载安装**：在下方 Assets 下载对应芯片压缩包：\r\n  - **Apple Silicon（M 系列）**：`Moo-0.1.16-apple-silicon.zip`\r\n  - **Intel Mac**：`Moo-0.1.16-intel.zip`\r\n\r\n解压后将 `Moo.app` 拖入「应用程序」覆盖替换即可（设置与陪伴记录会自动保留）。首次打开说明随安装包附送。欢迎在 [GitHub Issues](https://github.com/beekim123/moo-releases/issues) 反馈问题或许愿。",
   "assets": {
     "arm64": {
-      "filename": "Moo-0.1.15-apple-silicon.zip",
-      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.15/Moo-0.1.15-apple-silicon.zip",
-      "sha256": "13612eef01f27bdfda2817e703b3d171f33c6bb86a066b6dc65b9cd07e3fee80",
-      "size": 4125178,
+      "filename": "Moo-0.1.16-apple-silicon.zip",
+      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.16/Moo-0.1.16-apple-silicon.zip",
+      "sha256": "5fc179f1ae61311e2609fec75bba96decfa4c888bf1714030a6135871712c99c",
+      "size": 4148315,
       "mirrorUrls": []
     },
     "x86_64": {
-      "filename": "Moo-0.1.15-intel.zip",
-      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.15/Moo-0.1.15-intel.zip",
-      "sha256": "4d0cb81cafa73f998294bcb85c6ee5e3aed508e79a4cbfddf7bb9f25dfd7633b",
-      "size": 4327446,
+      "filename": "Moo-0.1.16-intel.zip",
+      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.16/Moo-0.1.16-intel.zip",
+      "sha256": "80845462753401cacc32e524b72e64e044541c13583c94fafc7ce2988b526386",
+      "size": 4356393,
       "mirrorUrls": []
     }
   },
-  "build": 35
+  "build": 43
 }
