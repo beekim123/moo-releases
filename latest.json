@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.16",
+  "version": "0.1.16.1",
   "minMacOS": "13.0",
-  "publishedAt": "2026-12-17T01:13:34Z",
-  "releaseUrl": "https://github.com/beekim123/moo-releases/releases/tag/v0.1.16",
-  "notes": "## Moo v0.1.16 · 极致省电优化与跨边背景动画修复\r\n\r\n### 本次更新\r\n\r\n- **大幅降低日常耗电与界面占用**：\r\n  - 重做控制面板与菜单栏弹窗的刷新机制，打开设置页、灵气记录页或菜单栏弹窗时的 CPU 占用大幅下降（降幅约 75%–85%）。\r\n  - 修复远距离移动鼠标时误唤醒熟睡宠物导致后台升频的问题，熟睡与静置状态更加省电。\r\n  - 彻底静默隐身与开会避让状态：隐藏后完全停帧并暂停无关后台检测（CPU 占用趋近于 0%），同步修复「奶虫」等宠物开会隐身时偶发后台空转的问题。\r\n  - 优化启动与关窗内存策略：辅助交互层改为按需加载，优化灵气记录页查询缓存与关闭控制面板后的内存回收。\r\n- **跨边拖拽背景过渡更自然**：\r\n  - 修复拖起「仔仔」或「咻咻」跨边停靠（如从刘海拖到屏幕左右侧边）时，黑云与远景背景瞬间消失或闪现的问题，改为先平滑收起、吸附到新边缘后再自然展开；在设置里手动切换停靠位置同样平滑过渡。\r\n\r\n### 其他修复\r\n\r\n- 修复切换宠物后偶发息屏/唤醒恢复异常的问题。\r\n- 修复 macOS 13.0–14.1 系统下播放音频检测的兼容问题。\r\n- 精修「小溜」与「咻咻」的细节绘制逻辑，减少无效重绘。\r\n\r\n## 下载与升级\r\n\r\n需要 **macOS 13.0（Ventura）或更新版本**。\r\n\r\n- **已是 v0.1.15 用户**：可直接打开控制面板「通用 → 检查更新」一键升级。\r\n- **手动下载安装**：在下方 Assets 下载对应芯片压缩包：\r\n  - **Apple Silicon（M 系列）**：`Moo-0.1.16-apple-silicon.zip`\r\n  - **Intel Mac**：`Moo-0.1.16-intel.zip`\r\n\r\n解压后将 `Moo.app` 拖入「应用程序」覆盖替换即可（设置与陪伴记录会自动保留）。首次打开说明随安装包附送。欢迎在 [GitHub Issues](https://github.com/beekim123/moo-releases/issues) 反馈问题或许愿。",
+  "publishedAt": "2026-12-17T03:25:06Z",
+  "releaseUrl": "https://github.com/beekim123/moo-releases/releases/tag/v0.1.16.1",
+  "notes": "## Moo 0.1.16_smooth · 0.1.16.1\r\n\r\n修复了菜单栏里「应用占用」展开和收起时的停顿与跳动。列表加载完毕时，按钮会留在原位。\r\n\r\n### 如何更新\r\n\r\n- 已安装 Moo 0.1.16 或之前的 Smooth 预发布版，可以打开控制面板，在「通用」里点击「检查更新」。这次更新显示为 `0.1.16.1`。\r\n- 首次安装请按芯片选择 `Moo-0.1.16.1-apple-silicon.dmg`（Apple M 系列）或 `Moo-0.1.16.1-intel.dmg`（Intel Mac）。\r\n\r\n双击安装包，把左侧的 Moo 拖入右侧的「应用程序」。复制完成后推出安装磁盘，从「应用程序」打开 Moo。需要压缩包时也可以下载对应的 `.zip`。",
   "assets": {
     "arm64": {
-      "filename": "Moo-0.1.16-apple-silicon.zip",
-      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.16/Moo-0.1.16-apple-silicon.zip",
-      "sha256": "5fc179f1ae61311e2609fec75bba96decfa4c888bf1714030a6135871712c99c",
-      "size": 4148315,
+      "filename": "Moo-0.1.16.1-apple-silicon.zip",
+      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.16.1/Moo-0.1.16.1-apple-silicon.zip",
+      "sha256": "0963d8b7becf203ac4206954e9ae69864e6f26a071cbcaf5ffbe556a26179f4d",
+      "size": 4154763,
       "mirrorUrls": []
     },
     "x86_64": {
-      "filename": "Moo-0.1.16-intel.zip",
-      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.16/Moo-0.1.16-intel.zip",
-      "sha256": "80845462753401cacc32e524b72e64e044541c13583c94fafc7ce2988b526386",
-      "size": 4356393,
+      "filename": "Moo-0.1.16.1-intel.zip",
+      "url": "https://github.com/beekim123/moo-releases/releases/download/v0.1.16.1/Moo-0.1.16.1-intel.zip",
+      "sha256": "df9b32211bf22eedcddd7486cb631054023150c836d7d723c6e3bfb9d450d2f9",
+      "size": 4363673,
       "mirrorUrls": []
     }
   },
-  "build": 43
+  "build": 45
 }
